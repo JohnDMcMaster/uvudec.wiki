@@ -1,4 +1,4 @@
-There is a published form of this format now available.  See http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format
+There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>.
 
 GoDup+ (OllyDbg plugin, closed source)
 http://www.woodmann.com/forum/archive/index.php/t-8578.html
