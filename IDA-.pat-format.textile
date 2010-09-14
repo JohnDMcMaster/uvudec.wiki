@@ -7,34 +7,32 @@ Line general overview
 * Leading bytes: first 32, or less if unavailable, bytes
 * CRC16 bytes: bytes after the first 32 that do not contain relocations
 * Tailing bytes: bytes after the CRC16 bytes
+* General byte notes
+** Relocations should be marked with .'s in our raw bytes.  Some of these will be listed in the referenced names
 
 All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
-&lt;leading bytes&gt; &lt;CRC16 len&gt; &lt;CRC16&gt; &lt;total length&gt; &lt;sym name(s)&gt; &lt;relocation(s)&gt; &lt;tailing bytes&gt;
+&lt;leading bytes&gt; &lt;CRC16 len&gt; &lt;CRC16&gt; &lt;total length&gt; &lt;public name(s)&gt; &lt;referenced name(s)&gt; &lt;tailing bytes&gt;
 
 Line parts:
 * start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
 * CRC16 length: how many bytes after the first 32 without relocations, maximum value of 0xFF (255)
 * CRC16: CRC16 computed on relocationless data after the leading bytes.  If not present, should be set to 0
 * total length of function: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
-* symbol name(s): what this function/symbol is known as, eg printf.  The actual format of each entry should be like :<library offset> <sym name> where offset is 4 0 padded he digits telling where in library it occurs, and symbol name is the name of the symbol we are trying to create a signature for
-** Ex: ^0000 my_function
-
-* relocation(s): if any, externally referenced symbol locations
-** They should be marked with .'s in our raw bytes
-** We can find their size by looking at all relocations and calculating based on relative locations if two happened to be on top of each other...which is probably unlikely anyways
-** Public names are the public symbols.  Usually they are at offset 0000, but its possible to have more that aren't
-*** Standard entries have a colon followed by 4 zero padded upercase hexadecimal bytes
-**** Ex: :0000 bfd_init
-*** If no public names are present, public name should be "?" at an offset of 0
-**** Ex :0000 ?
-*** Negative offset public names should have a negative sign
-**** Ex: :-1234 bfd_init
-**** This seems like an advanced detection mechanism and likely won't be supported in near future
-*** Local public names should have a trailing @ on the offset
-**** Ex: :1234@ bfd_init.
-** Standard relocations contain the record marker caret (^) plus the offset and the name
-*** Ex: ^00A3 bfd_init
-*** Only the first symbol reference should be included
-*** Anonymous symbols should not be recorded as relocations
-**** Ex: as you'd find in if( blah ) bleh(); yuck(); the jump to the after the if when !blah
+* public name(s): what this function/symbol is known as, eg printf.  The actual format of each entry should be like :<library offset> <sym name> where offset is 4 0 padded he digits telling where in library it occurs, and symbol name is the name of the symbol we are trying to create a signature for
+* Public names are the public symbols.  Usually they are at offset 0000, but its possible to have more that aren't
+** Standard entries have a colon followed by 4 zero padded upercase hexadecimal bytes
+*** Ex: :0000 bfd_init
+** If no public names are present, public name should be "?" at an offset of 0
+*** Ex :0000 ?
+** Negative offset public names should have a negative sign
+*** Ex: :-1234 bfd_init
+*** This seems like an advanced detection mechanism and likely won't be supported in near future
+** Local public names should have a trailing @ on the offset
+*** Ex: :1234@ bfd_init.
+* Referenced names contain the record marker caret (^) plus the offset and the name
+** Ex: ^00A3 bfd_init
+** Only the first symbol reference should be included
+** Anonymous symbols should not be recorded as relocations
+*** Ex: as you'd find in if( blah ) bleh(); yuck(); the jump to the after the if when !blah
 * trailing bytes: any bytes leftover from the original 32 bytes or so.  They should be marked with .'s for relocations as needed as well
+** NOTE: this is NOT stored in the .sig file.  It is there to simply help you resolve conflicts
