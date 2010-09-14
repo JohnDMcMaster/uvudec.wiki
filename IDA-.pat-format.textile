@@ -9,7 +9,7 @@ Line general overview
 * Tailing bytes: bytes after the CRC16 bytes
 
 All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
-* &lt;start pattern bytes&gt; &lt;trailing length&gt; &lt;trailing CRC16&gt; &lt;total length of function&gt; &lt;symbol name(s)&gt; &lt;relocation(s)&gt; &lt;trailing bytes&gt;
+&lt;start pattern bytes&gt; &lt;trailing length&gt; &lt;trailing CRC16&gt; &lt;total length of function&gt; &lt;symbol name(s)&gt; &lt;relocation(s)&gt; &lt;trailing bytes&gt;
 
 Line parts:
 * start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
