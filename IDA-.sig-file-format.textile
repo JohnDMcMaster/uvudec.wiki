@@ -1,4 +1,4 @@
-There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>.
+There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. Now that this format is available, pat2sig equivalent is now under implementation that will be followed by a working signature engine.
 
 GoDup+ (OllyDbg plugin, closed source)
 http://www.woodmann.com/forum/archive/index.php/t-8578.html
