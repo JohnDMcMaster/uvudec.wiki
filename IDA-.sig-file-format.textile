@@ -1,9 +1,9 @@
-There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. Now that this format is available, pat2sig equivalent is now under implementation that will be followed by a working signature engine.
+There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. A local copy can be found under util/rheax_dumpsig.  Now that this format is available, pat2sig equivalent is now under implementation that will be followed by a working signature engine.
 
+From uvudec/flirt/uvd_flirt_ignature_format.h:
 <pre>
-<code>
-  struct UVD_IDA_sig_header_t
-  {
+struct UVD_IDA_sig_header_t
+{
 	char magic[6];
 	uint8_t version;
 	uint8_t processor;
@@ -18,8 +18,7 @@ There is a published form of this format now <A href="http://www.woodmann.com/fo
 	uint8_t library_name_sz;
 	uint16_t alt_ctype_crc;
 	uint32_t n_modules;
-  }  __attribute__((__packed__));
-</code>
+}  __attribute__((__packed__));
 </pre>
 
 GoDup+ (OllyDbg plugin, closed source)
