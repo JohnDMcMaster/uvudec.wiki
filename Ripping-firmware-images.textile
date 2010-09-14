@@ -10,6 +10,17 @@
 
 Some low cost / open source / common readers that can rip various formats
 
+<H1>Commodity programmers/readers</H1>
+
+<H2><A href="http://code.google.com/p/the-bus-pirate/">The bus pirate</A></H2>
+Hack-a-day brain child.  I think I fried the buffer chip on mine or something hacking some IBM batteries...oops.  These are USB enabled, small, and can interface a number of serial formats.  Python bindings are available, but have some issues and never got a response back from the developer after filing some bug reports with patches (although I did get some comments from other users appreciating the patches).  As of 2010, these can be had for about $30.  Most everything just runs on a FTDI serial console, so no real software is needed and can run on any platform you have a FTDI driver for.
+
+<H2>Willem</H2>
+General purpose memory programmer/reader built off of simple logic chips running off of the parallel port.  It can do quite a few formats and has a (closed source) Windows GUI by <A href="http://www.sivava.com/">SIVAVA</A>.  It has the advantages of being a semi-open hardware design with commercial support.  Programmers vary in price depending on the model and quality you get.  Additionally, expect to have to purchase a number of adapter boards.  There is a minimalistic open source Linux implementation of the controller software, I'm considering beefing it up with a Qt GUI since I use this quite heavily.
+
+<H2><A href="http://goodfet.sourceforge.net/">GoodFET/BadFET</A></H2>
+Open source hardware and software based on the TI MSP430.  Its cool feature is that some revisions have the ability to do voltage glitching to try to bypass various protections.
+
 <H1> Serial formats
 
 <H2>I2C EPROM (24C etc)</H2>
