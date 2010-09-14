@@ -1,1 +1,2 @@
 This is a future research topic.  A couple of third party free programs use this file format, but I don't know yet of any published forms.
+I have decoded a large portion of this format and it will hopefully be published into the repo by mid June 2010 or possibly as early as early June.
