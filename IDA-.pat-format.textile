@@ -6,6 +6,7 @@ The main source of this information is the program rpat, which provides an open 
 ** Leading bytes: first 32, or less if unavailable, bytes
 ** CRC16 bytes: bytes after the first 32 that do not contain relocations
 ** Tailing bytes: bytes after the CRC16 bytes
+** Termination: unknown.  \r\n should work, not sure about \n 
 
 * General notes
 ** Relocations should be marked with .'s in our raw bytes.  Some of these will be listed in the referenced names
