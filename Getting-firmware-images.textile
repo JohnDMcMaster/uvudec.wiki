@@ -1,4 +1,4 @@
 I'm always looking for more images and you may also need to rip it for your project.  Several ways to get images:
 -[[Ripping firmware images]]
 -[[Finding firmware images]]
--uvudec collection: images dir
+-uvudec collection: images dir.  This will probably get moved to own repo in the future
