@@ -1,11 +1,11 @@
 Welcome to the uvudec wiki!
-Paste from README file for now (the real one, not the test one currently in git until I can figure out how to use git…)
+Paste from old README file for now
 
 All materials Copyright 2009 John McMaster <JohnDMcMaster@gmail.com> unless otherwies noted
 UVNet Universal Decompiler
 
-This application is primarily targetted at embedded platforms. These typically
-have relativly simple instruction sets that can be easily represented by a
+This application is primarily targeted at embedded platforms. These typically
+have relatively simple instruction sets that can be easily represented by a
 simple opcode configuration file. This program will not be fast, but the
 idea is to try to make new architectures easy to support.
 
