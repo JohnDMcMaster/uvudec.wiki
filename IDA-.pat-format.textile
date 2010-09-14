@@ -9,7 +9,7 @@ The main source of this information is the program rpat, which provides an open 
 
 * General notes
 ** Relocations should be marked with .'s in our raw bytes.  Some of these will be listed in the referenced names
-** Seems functions starting with _ should have and additional _ appended to them?
+** Seems functions starting with _ should have and additional _ prepended to them?
 
 All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
 &lt;leading bytes&gt; &lt;CRC16 len&gt; &lt;CRC16&gt; &lt;total length&gt; &lt;public name(s)&gt; &lt;referenced name(s)&gt; &lt;tailing bytes&gt;
