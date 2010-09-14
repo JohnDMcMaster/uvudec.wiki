@@ -24,7 +24,7 @@ While simple to build, unfortunately, I do not believe these can be purchased on
 
 <H1> Serial formats
 
-<H2>I2C EPROM (24C etc)</H2>
+<H2>I2C EPROM (24C, etc)</H2>
 -Bus pirate
 -Willem
 
@@ -42,4 +42,7 @@ While simple to build, unfortunately, I do not believe these can be purchased on
 -Willem
 
 <H2>EPROM (27C, etc)</H2>
+-Willem
+
+<H2>Serial flash (28C, etc)</H2>
 -Willem
