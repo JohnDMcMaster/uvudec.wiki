@@ -1,5 +1,5 @@
 IDA .pat format is part of the FLAIR implementation of FLIRT
-The main source of this information is the program rpat, which provides an open source specification of sorts for the .pat format.  An improved version of the utility can be found at util/rpat (NOTE: I had some misconceptions of this format when fixing it and may have introduced other errors  use obj2pat).  Basic idea:
+The main source of this information is the program rpat, which provides an open source specification of sorts for the .pat format.  An improved version of the utility can be found at util/rpat (NOTE: I had some misconceptions of this format when fixing it and may have introduced other errors, use obj2pat).  Basic idea:
 * One line per function
 * File ends with a triple dash (---)
 
