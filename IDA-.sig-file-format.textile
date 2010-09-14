@@ -1,1 +1,9 @@
-This is a future research topic.  A couple of third party free programs use this file format, but I don't know yet of any published forms.
+There is a published form of this format now available.  See http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format
+
+GoDup+ (OllyDbg plugin, closed source)
+http://www.woodmann.com/forum/archive/index.php/t-8578.html
+The first IDA independent program I'm aware of to be able to process (read) the .sig format.  Free, closed source, buggy, and the author is nowhere to be found.
+
+IDA_Sigs (OllyDbg plugin, open source unlicensed)
+http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format
+Uses dumpsig.exe to generate a form it can parse.  On the bright side, it means it has full support for all IDA supported .sig formats.  Link should include an attachment with binary + source code.
