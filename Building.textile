@@ -1,0 +1,21 @@
+Building
+
+Building
+
+You must select an embedded interpreter to use. The simplest, but (currently)
+slowest is to use the system’s python interpeter. Currently reccomended is to
+use SpiderApe. Easiest way if you are having issues is to get the jumbo
+source that includes all non-trivial supporting source code.
+
+Currently all development is done on CentOS 5.3. There are likely to be
+errors that are trivially fixed that are generated on other platforms (ie bad
+include assumptions). I will try to fix this as it gets closer to Alpha
+status.
+
+Notes on different interpreters:
+- SpiderApe: should be built without plugin support to make it a static
+executable (./configure —disable-plugins).
+- Python: uses system(). Python.h APIs and boost explored, but nothing
+feasible enough to be happy with.
+- Lua: this was abandoned since Lua dosn’t have bitwise operations and would
+have been a pain otherwise.
