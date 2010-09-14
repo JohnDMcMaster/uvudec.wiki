@@ -1,0 +1,1 @@
+The main source of this information is the program rpat, which provides an open source specification of sorts for the .pat format.
