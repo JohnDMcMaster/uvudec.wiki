@@ -1,0 +1,2 @@
+e-mail a patch to me at JohnDMcMaster@gmail.com.  
+See coding standards file for how I'd like the code formatted.  For a one time patch, if its horribly run format on it or send it over and I'll run format on it.  However, if you want to regularly commit, you must adhere to these standards.
