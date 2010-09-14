@@ -9,13 +9,13 @@ Line general overview
 * Tailing bytes: bytes after the CRC16 bytes
 
 All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
-&lt;start pattern bytes&gt; &lt;trailing length&gt; &lt;trailing CRC16&gt; &lt;total length of function&gt; &lt;symbol name(s)&gt; &lt;relocation(s)&gt; &lt;trailing bytes&gt;
+&lt;leading bytes&gt; &lt;CRC16 len&gt; &lt;CRC16&gt; &lt;total length&gt; &lt;sym name(s)&gt; &lt;relocation(s)&gt; &lt;tailing bytes&gt;
 
 Line parts:
 * start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
 * CRC16 length: how many bytes after the first 32 without relocations, maximum value of 0xFF (255)
 * CRC16: CRC16 computed on relocationless data after the leading bytes.  If not present, should be set to 0
-total length of function: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
+* total length of function: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
 * symbol name(s): what this function/symbol is known as, eg printf.  The actual format of each entry should be like :<library offset> <sym name> where offset is 4 0 padded he digits telling where in library it occurs, and symbol name is the name of the symbol we are trying to create a signature for
 * relocation(s): if any, externally referenced symbol locations.  They should be marked with .'s in our raw bytes.  We can find their size by looking at all relocations and calculating based on relative locations if two happened to be on top of each other...which is probably unlikely anyways. These contain the record marker caret (^) plus the offset and the name.  Ex: ^00A3 bfd_init
 * trailing bytes: any bytes leftover from the original 32 bytes or so.  They should be marked with .'s for relocations as needed as well
