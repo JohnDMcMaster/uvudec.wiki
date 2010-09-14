@@ -1,0 +1,8 @@
+One of the ways this project can continue to grow and support more architectures better is to contribute firmware images.  This can be in the form of raw .bin files or potentially even a physical chip if its something interesting enough.  I use a Willem programmer to rip the majority of my parallel ROMs and am trying to get more into using a Bus Pirate for serial protocols such as obscure I2C ROMs and JTAG.
+
+Things to grab if you rip a board:
+-Main firmware data as a .bin or ELF file as appropriate
+-Supporting data chips would be nice (eg: 24C EEPROMs, 28F flash, etc)
+-CPU chip number (eg: PIC18F2520)
+-Photograph of board would be nice
+-Manufacturer and model number of the unit it was ripped from, photograph would be nice as well
