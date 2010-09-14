@@ -1,7 +1,3 @@
-Building
-
-Building
-
 You must select an embedded interpreter to use. The simplest, but (currently)
 slowest is to use the system’s python interpeter. Currently reccomended is to
 use SpiderApe. Easiest way if you are having issues is to get the jumbo
