@@ -3,7 +3,7 @@ The main source of this information is the program rpat, which provides an open 
 * One line per function
 * File ends with a triple dash (---)
 
-Parts:
+Line general overview
 * Leading bytes: first 32, or less if unavailable, bytes
 * CRC16 bytes: bytes after the first 32 that do not contain relocations
 * Tailing bytes: bytes after the CRC16 bytes
@@ -11,7 +11,7 @@ Parts:
 All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
 * &lt;start pattern bytes&gt; &lt;trailing length&gt; &lt;trailing CRC16&gt; &lt;total length of function&gt; &lt;symbol name(s)&gt; &lt;relocation(s)&gt; &lt;trailing bytes&gt;
 
-The parts:
+Line parts:
 * start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
 * CRC16 length: how many bytes after the first 32 without relocations, maximum value of 0xFF (255)
 * CRC16: CRC16 computed on relocationless data after the leading bytes.  If not present, should be set to 0
