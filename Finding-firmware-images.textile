@@ -1,0 +1,4 @@
+Readily available embedded images:
+-Router ROMs.  They are often published as updates for home and commercial units
+-Game ROMs.  Many different consoles out there all running different CPUs
+-Cell phones
