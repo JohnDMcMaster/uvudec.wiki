@@ -1,7 +1,7 @@
 Welcome to the uvudec wiki!
 Paste from old README file for now
 
-All materials Copyright 2009 John McMaster <JohnDMcMaster@gmail.com> unless otherwise noted
+Copyright 2009 John McMaster <JohnDMcMaster@gmail.com> unless otherwise noted
 UVNet Universal Decompiler
 
 This application is primarily targeted at embedded platforms. These typically
