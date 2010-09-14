@@ -1,8 +1,8 @@
 There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. A local copy can be found under util/rheax_dumpsig.  Now that this format is available, pat2sig equivalent is now under implementation that will be followed by a working signature engine.
 
+h1. Header
 From uvudec/flirt/uvd_flirt_ignature_format.h:
-<pre>
-<code>
+<pre> <code>
 struct UVD_IDA_sig_header_t
 {
 	char magic[6];
@@ -20,13 +20,33 @@ struct UVD_IDA_sig_header_t
 	uint16_t alt_ctype_crc;
 	uint32_t n_modules;
 }  __attribute__((__packed__));
-</code>
-</pre>
+</code> </pre>
 
-GoDup+ (OllyDbg plugin, closed source)
+magic: set to IDASGN
+version: example was for 7.  Indicates other versions may be supported with minor effort.
+processor: enumeration.  See code for values.  0 indicates x86
+file_types: flags for .dll, exe, etc that we expect these to be in
+app_types: what sort of applications use this (console, windowed, etc).  Mostly a Windows thing I think
+feature_flags: compressed, etc
+pad: unknown field
+old_number_modules:
+crc16: probably crc16 of tree.  For making sure file is intact
+ctype: embedded string
+library_name_sz: how long the library name string is
+alt_ctype_crc: unknown meaning.  Null terminated?
+n_modules: how many functions there are in the coming tree.
+
+h1. Tree
+Immediately after this is the library name string.  It is not null terminated.
+
+Next is the root node of the tree.  Top level nodes are based around the leading pattern bytes.  Next level nodes are based upon crc length and the crc.  Finally, the last level nodes are based upon total function length.
+
+h1. Loaders
+
+h2. GoDup+ (OllyDbg plugin, closed source)
 http://www.woodmann.com/forum/archive/index.php/t-8578.html
 The first IDA independent program I'm aware of to be able to process (read) the .sig format.  Free, closed source, buggy, and the author is nowhere to be found.
 
-IDA_Sigs (OllyDbg plugin, open source unlicensed)
+h2. IDA_Sigs (OllyDbg plugin, open source unlicensed)
 http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format
 Uses dumpsig.exe to generate a form it can parse.  On the bright side, it means it has full support for all IDA supported .sig formats.  Link should include an attachment with binary + source code.
