@@ -34,4 +34,6 @@ Line parts:
 **** Ex: :1234@ bfd_init.
 ** Standard relocations contain the record marker caret (^) plus the offset and the name
 *** Ex: ^00A3 bfd_init
+*** Anonymous symbols should not be recorded as relocations
+**** Ex: as you'd find in if( blah ) bleh(); yuck(); the jump to the after the if when !blah
 * trailing bytes: any bytes leftover from the original 32 bytes or so.  They should be marked with .'s for relocations as needed as well
