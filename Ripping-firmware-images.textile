@@ -20,6 +20,7 @@ General purpose memory programmer/reader built off of simple logic chips running
 
 <H2><A href="http://goodfet.sourceforge.net/">GoodFET/BadFET</A></H2>
 Open source hardware and software based on the TI MSP430.  Its cool feature is that some revisions have the ability to do voltage glitching to try to bypass various protections.
+While simple to build, unfortunately, I do not believe these can be purchased online, so this does lower the commodity value a bit.  However, it seems Travis hands them out at a variety of conferences (ex: they were the badge for NeighborCon/BSides '09), so you might be able to easily get one if you go to these sorts of things, bearing in mind a $500 round trip flight is probably more expensive than the $30 or less you'd pay to send out the design even for a single board.
 
 <H1> Serial formats
 
