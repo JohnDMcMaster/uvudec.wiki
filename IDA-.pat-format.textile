@@ -29,6 +29,7 @@ Line parts:
 **** Ex :0000 ?
 *** Negative offset public names should have a negative sign
 **** Ex: :-1234 bfd_init
+**** This seems like an advanced detection mechanism and likely won't be supported in near future
 *** Local public names should have a trailing @ on the offset
 **** Ex: :1234@ bfd_init.
 ** Standard relocations contain the record marker caret (^) plus the offset and the name
