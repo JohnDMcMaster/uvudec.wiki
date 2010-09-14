@@ -13,7 +13,7 @@ struct UVD_IDA_sig_header_t
 	uint16_t OS_types;
 	uint16_t app_types;
 	uint8_t feature_flags;
-	char pad;
+	uint8_t pad;
 	uint16_t old_number_modules;
 	uint16_t crc16;
 	char ctype[0x22 - 0x16];
