@@ -1,1 +1,12 @@
-The main source of this information is the program rpat, which provides an open source specification of sorts for the .pat format.
+IDA .pat format is part of the FLAIR implementation of FLIRT
+The main source of this information is the program rpat, which provides an open source specification of sorts for the .pat format.  An improved version of the utility can be found at util/rpat.  Basic idea:
+*One line per function
+*File ends with a triple dash (---)
+All hex digits should be capitalized.  I have no idea what tools would break if lowercase.  Line is like this:
+<start pattern bytes> <trailing length> <trailing CRC16> <total length of function> <symbol name(s)> <relocations> <trailing bytes>
+start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
+trailing length: data that was over the initial 32 pattern bytes
+trailing CRC16: CRC16 computed on trailing data
+total length of function: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
+symbol name(s): what this function/symbol is known as, eg printf.  The actual format of each entry should be like :<library offset> <sym name> where offset is 4 0 padded he digits telling where in library it occurs, and symbol name is the name of the symbol we are trying to create a signature for
+^000B __openfd
