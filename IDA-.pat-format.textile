@@ -22,11 +22,13 @@ Line parts:
 * relocation(s): if any, externally referenced symbol locations
 ** They should be marked with .'s in our raw bytes
 ** We can find their size by looking at all relocations and calculating based on relative locations if two happened to be on top of each other...which is probably unlikely anyways
-** Public names have a few special cases
-*** If no public names are present, should be "?"
-**** Ex ^1234
+** Public names are the public symbols.  Usually they are at offset 0000, but its possible to have more that aren't
+*** Standard entries have a colon followed by 4 zero padded upercase hexadecimal bytes
+**** Ex: :0000 bfd_init
+*** If no public names are present, public name should be "?" at an offset of 0
+**** Ex :0000 ?
 *** Negative offset public names should have a negative sign
-**** Ex: ^-1234 bfd_init
+**** Ex: :-1234 bfd_init
 *** Local public names should have a trailing @ on the offset
 **** Ex: :1234@ bfd_init.
 ** Standard relocations contain the record marker caret (^) plus the offset and the name
