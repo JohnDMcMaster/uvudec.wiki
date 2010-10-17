@@ -1,6 +1,6 @@
 IDA .pat format is part of the FLAIR implementation of FLIRT
 This info was gathered from the program rpat, which provides an open source specification of sorts for the .pat format and misc notes and sample .pat files I found across the internet.  An improved version of the utility can be found at util/rpat (NOTE: I had some misconceptions of this format when fixing it and may have introduced other errors, use obj2pat).  Basic idea:
-* One line per main object file module.  IDA calls these "modules."  For *.dll, *.so, and such it seems these will be functions, but if you feed it, say, a .*a (object file archive), these will be the .o files within the archive.
+* One line per main object file module.  IDA calls these "modules."  For dynamic libraries (.dll, .so, and such) it seems these will be functions, but if you feed it, say, a object file archive (.a), these will be the .o files within the archive.
 * File ends with a triple dash (---)
 * Lines
 ** Leading bytes: first 32, or less if unavailable, bytes
