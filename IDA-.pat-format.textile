@@ -1,6 +1,6 @@
 IDA .pat format is part of the FLAIR implementation of FLIRT
 This info was gathered from the program rpat, which provides an open source specification of sorts for the .pat format and misc notes and sample .pat files I found across the internet.  An improved version of the utility can be found at util/rpat (NOTE: I had some misconceptions of this format when fixing it and may have introduced other errors, use obj2pat).  Basic idea:
-* One line per function.  IDA calls these "modules."  I don't like that name because it sounds more like a library to me.
+* One line per main object file module.  IDA calls these "modules."  For *.dll, *.so, and such it seems these will be functions, but if you feed it, say, a .*a (object file archive), these will be the .o files within the archive.
 * File ends with a triple dash (---)
 * Lines
 ** Leading bytes: first 32, or less if unavailable, bytes
@@ -19,7 +19,7 @@ Line parts:
 * start pattern bytes: initial relocation friendly data sequence.  Typical length is 32 bytes (64 hex digits).  Any locations with relocations should be represented with a dot (.).  If our data is shorter than 32 bytes, it should be padded with .
 * CRC16 length: how many bytes after the first 32 without relocations, maximum value of 0xFF (255)
 * CRC16: CRC16 computed on relocationless data after the leading bytes.  If not present, should be set to 0
-* total length of function: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
+* total length of module: byte length of start pattern bytes  + length of trailing bytes.  This is not to exceed 0x8000 (8000 as written in file)
 * public name(s): what this function/symbol is known as, eg printf.  The actual format of each entry should be like :<library offset> <sym name> where offset is 4 0 padded he digits telling where in library it occurs, and symbol name is the name of the symbol we are trying to create a signature for
 * Public names are the public symbols.  Usually they are at offset 0000, but its possible to have more that aren't
 ** Standard entries have a colon followed by 4 zero padded upercase hexadecimal bytes
@@ -38,3 +38,8 @@ Line parts:
 *** Ex: as you'd find in if( blah ) bleh(); yuck(); the jump to the after the if when !blah
 * trailing bytes: any bytes leftover from the original 32 bytes or so.  They should be marked with .'s for relocations as needed as well
 ** NOTE: this is NOT stored in the .sig file.  It is there to simply help you resolve conflicts
+
+* uvudec implementation notes
+Maybe out of date, but better than nothing!
+** module vs function distinction makes sense on desktop systems because of the way dynamic libraries are linked.  They take all of the object files given and export the functions as symbols in that order.  However, embedded systems are static binaries that have been more heavily optimized and this assumption is no longer valid.  A flag will be created to control this behavior
+** I'm considering adding architecture and such annotations since they can usually be derived from source object file.  I got the impression that there is a way to do this in FLAIR, but I'm not sure how its done
