@@ -43,9 +43,9 @@ Line parts:
 * trailing bytes: any bytes leftover from the original 32 bytes or so.  They should be marked with .'s for relocations as needed as well
 ** NOTE: this is NOT stored in the .sig file.  It is there to simply help you resolve conflicts
 
-* uvudec implementation notes
+* uvudec (obj2pat) implementation notes
 Maybe out of date, but better than nothing!
-** module vs function distinction makes sense on desktop systems because of the way dynamic libraries are linked.  They take all of the object files given and export the functions as symbols in that order.  However, embedded systems are static binaries that have been more heavily optimized and this assumption is no longer valid.  A flag will be created to control this behavior
+** module vs function distinction makes sense on desktop systems because of the way dynamic libraries are linked.  They take all of the object files given and export the functions as symbols in that order.  However, embedded systems are static binaries that have been more heavily optimized and this assumption is no longer valid.  Take a look at --functions-as-modules (flirt.pattern.functions_as_modules) to control this.
 ** I'm considering adding architecture and such annotations since they can usually be derived from source object file.  I got the impression that there is a way to do this in FLAIR, but I'm not sure how its done
 ** Behavior for short names is loosely defined, so we will probably not keep FLAIR compatibility for this
 
