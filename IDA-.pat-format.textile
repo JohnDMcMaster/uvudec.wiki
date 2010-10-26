@@ -1,7 +1,7 @@
 IDA .pat format is part of the FLAIR implementation of FLIRT
 This info was gathered from the program rpat, which provides an open source specification of sorts for the .pat format and misc notes and sample .pat files I found across the internet.  An improved version of the utility can be found at util/rpat (NOTE: I had some misconceptions of this format when fixing it and may have introduced other errors, use uvobj2pat).  Basic idea:
 * One line per main object file module.  IDA calls these "modules."  For dynamic libraries (.dll, .so, and such) it seems these will be functions, but if you feed it, say, a object file archive (.a), these will be the .o files within the archive.  For the simple case, a single .o file should produce a single output pattern line.
-* File ends with a triple dash (---)
+* Last file line should be a tripe dash (---) plus line termination
 * Lines
 ** Leading bytes: first 32, or less if unavailable, bytes
 ** CRC16 bytes: bytes after the first 32 that do not contain relocations
@@ -52,3 +52,4 @@ Maybe out of date, but better than nothing!
 * FLAIR implemetnation notes
 ** There is always a space after a public name, even if on the end of the line.  Its unknown if makesig depends on this.
 ** There may be some bugs in FLAIR related to short names, or at least the files I was given for testing which were generated with that particular version had bugs.  See uvudec/testing/flirt/pat/short_names.c  This has made it difficult to decide what expected output should be for short names
+** It is unknown what sigmake will do if there is data after a --- line
