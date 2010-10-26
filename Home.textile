@@ -1,6 +1,6 @@
 UVNet Universal Decompiler
 
-Ultimately I would like to produce a re-targettable generic decompiler.  ie, try to give a crude output for a simple architecture, but also have the ability to tune it for more reasonable output by writing target specific code.
+Ultimately I would like to produce a re-targettable generic decompiler.  ie, try to give a crude output for a simple architecture, but also have the ability to tune it for more reasonable output by writing target specific code.  In the short term, I will focus on a graphical interactive assembly environment and the underlying engine.
 
 This application is primarily targeted at embedded platforms. These typically have relatively simple instruction sets that can be easily represented by a simple opcode configuration file.  One of the research goals is to try to develop this rapid support model and is implemented in the plugin "uvdbfd."  This approach will not be fast or as accurate, but the idea is to try to make new architectures easy to support for at least some basic analysis.
 
