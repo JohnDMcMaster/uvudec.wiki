@@ -1,13 +1,9 @@
-Welcome to the uvudec wiki!
-Paste from old README file for now
-
-Copyright 2009 John McMaster <JohnDMcMaster@gmail.com> unless otherwise noted
 UVNet Universal Decompiler
 
-This application is primarily targeted at embedded platforms. These typically
-have relatively simple instruction sets that can be easily represented by a
-simple opcode configuration file. This program will not be fast, but the
-idea is to try to make new architectures easy to support.
+Ultimately I would like to produce a re-targettable generic decompiler.  ie, try to give a crude output for a simple architecture, but also have the ability to tune it for more reasonable output by writing target specific code.
 
-Generic compiler target support is under development. Currently assemblers
-and compilers are isolated, but should soon be unified.
+This application is primarily targeted at embedded platforms. These typically have relatively simple instruction sets that can be easily represented by a simple opcode configuration file.  One of the research goals is to try to develop this rapid support model and is implemented in the plugin "uvdbfd."  This approach will not be fast or as accurate, but the idea is to try to make new architectures easy to support for at least some basic analysis.
+
+FLIRT support is also under way.  Pattern files can be generated from libbfd (binutils).  Now that this is stable enough, the pat2sig functionality will be improved.  This is generally simpler since its architecture independent and so should be completed in the near future.
+
+A user interface is in development, but I need to learn how to make custom Qt widgets for it to be effective.  Since I have a plugin architecture, this should also work as a UI for other disassembly / reverse engineering libraries as well if plugins are written for them.
