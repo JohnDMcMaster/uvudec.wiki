@@ -1,4 +1,4 @@
-UVNet Universal Decompiler
+UVNet Universal Decompiler: open source by force
 
 This project is currently funded by the generous donation of Sean O'Sullivan through the RPI Center for Open Source Software (RCOS). Thanks! 
 
