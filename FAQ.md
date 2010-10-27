@@ -1,6 +1,7 @@
 Q: What parts of the project are currently useful?
 
 A: The following are probably useful to the casual (as far as reverse engineering goes...) user:
+
 * FLIRT implementation to generate .pat an d .sig files.  .pat support is somewhat stable and .sig should be in near future
 * Generation of object files from binaries...allows some crude re-linking abilities
 
