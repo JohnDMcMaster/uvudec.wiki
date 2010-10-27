@@ -1,0 +1,2 @@
+This project is currently funded by the generous donation of Sean O'Sullivan through the RPI Center for Open Source Software (RCOS).  Thanks!
+I'm going to try to move some of the various presentations and such out of the repository and into here since they are very big compared to the codebase and seems ridiculous to people who don't care about them to have to check them out.
