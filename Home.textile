@@ -4,7 +4,7 @@ This project is currently funded by the generous donation of Sean O'Sullivan thr
 
 Ultimately I would like to produce a re-targettable generic decompiler.  ie, try to give a crude output for a simple architecture, but also have the ability to tune it for more reasonable output by writing target specific code.  In the short term, I will focus on a graphical interactive disassembly environment and the underlying engine.
 
-This application is primarily targeted at embedded platforms. These typically have relatively simple instruction sets that can be easily represented by a simple opcode configuration file.  One of the research goals is to try to develop this rapid support model and is implemented in the plugin "uvdasm".  This approach will not be fast or as accurate, but the idea is to try to make new architectures easy to support for at least some basic analysis.
+This application is primarily targeted at embedded platforms. These typically have relatively simple instruction sets that can be easily represented by a simple opcode configuration file.  One of the research goals is to try to develop this rapid support model and is implemented in the plugin "uvdasm".  This approach will not be fast or as accurate, but the idea is to try to make new architectures easy to support for at least some basic analysis.  The current implementation is in a crude text format and will probably be moved to JSON if/when I work on it some more.
 
 FLIRT support is also under way.  Pattern files can be generated from libbfd (binutils) using the uvdbfd plugin.  Now that this is stable enough, the pat2sig functionality will be further developed.  This is generally simpler since its architecture independent and so should be completed in the near future.
 
