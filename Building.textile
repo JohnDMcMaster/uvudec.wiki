@@ -48,11 +48,7 @@ This is at the time of this writing the Makefile.configure I'm using for testing
 	LUA_DIR=/home/mcmaster/document/software/lua/lua-5.1.4
 	SPIDERAPE_DIR=/home/mcmaster/document/build/spider_ape/SpiderApe-2007.09.26
 	BINUTILS_PREFIX=/home/mcmaster/document/prefix/GNU/binutils/2.20.1
-	ifeq ($(USING_QT_RC),Y)
-	QT_PREFIX=/opt/qtsdk-2010.05-rc1
-	else
 	QT_PREFIX=/opt/qtsdk-2010.04
-	endif
 	X11R6_LIB_DIR = /usr/X11R6/lib
 
 	USING_UVUDEC=Y
@@ -61,7 +57,6 @@ This is at the time of this writing the Makefile.configure I'm using for testing
 	USING_FLIRTUTIL=Y
 
 	USING_LIBBFD=Y
-
 
 	# Enable dep gen
 	MAKEDEPEND=makedepend
