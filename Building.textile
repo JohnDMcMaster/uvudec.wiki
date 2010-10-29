@@ -4,8 +4,13 @@ ONLY DYNAMIC BUILDS ARE CURRENTLY SUPPORTED.  This could probably be fixed witho
 
 The core engine requires the following:
 -boost-filesystem (used to load plugins)
+-libjansson might be required in the future for config file support
 Stupid requirements that could be trivially fixed if someone cares
 -perl
+
+GUI
+-Qt
+-optional (project file support): libjansson 
 
 uvdasm plugin:
 -python.  Spiderape might also still work, but is no longer tested.  I'd recommend using the development version as it can do command line execution, but its much slower.
