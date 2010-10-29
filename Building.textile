@@ -18,6 +18,7 @@ uvdasm plugin:
 
 uvdbfd
 -binutils development: libbfd, (you'd never guess), iliberty, and one other I think
+-libz (seems to be a dependency of binutils)
 
 This is at the time of this writing the Makefile.configure I'm using for testing/development:
 
