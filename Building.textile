@@ -6,7 +6,8 @@ The core engine requires the following:
 -boost-filesystem (used to load plugins)
 -libjansson might be required in the future for config file support
 Stupid requirements that could be trivially fixed if someone cares
--perl
+-perl (used to generate target specific dependency files suffixes, could use sed)
+-makedepend (I really should be using the g++ option)
 
 GUI
 -Qt
