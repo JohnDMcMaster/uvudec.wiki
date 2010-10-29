@@ -16,7 +16,7 @@ uvdasm plugin:
 -python.  Spiderape might also still work, but is no longer tested.  I'd recommend using the development version as it can do command line execution, but its much slower.
 
 uvdbfd
--libbfd (you'd never guess)
+-binutils development: libbfd, (you'd never guess), iliberty, and one other I think
 
 This is at the time of this writing the Makefile.configure I'm using for testing/development:
 
