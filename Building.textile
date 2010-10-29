@@ -1,5 +1,7 @@
 Building is currently experimental and not very automatic.  That said, its probably not too hard either...at least if you run Linux.  I have not tested uvudec on any other OS.  Configuration is done manually through by creating/editing a file called Makefile.configure until I properly setup autoconf to generate config.h and/or an automatically generated Makefile.configure.  There should be a configuration defaults file that should give you some ideas of what I'm looking for
 
+ONLY DYNAMIC BUILDS ARE CURRENTLY SUPPORTED.  This could probably be fixed without too much effort by statically linking in plugins, but otherwise the plugin architecture was the final thing making this difficult.
+
 The core engine requires the following:
 -boost-filesystem (used to load plugins)
 Stupid requirements that could be trivially fixed if someone cares
@@ -11,7 +13,8 @@ uvdasm plugin:
 uvdbfd
 -libbfd (you'd never guess)
 
-Attached is as the time of this writing the Makefile.configure I'm using for testing/development
+This is at the time of this writing the Makefile.configure I'm using for testing/development:
+
 	# Runs faster
 	USING_STATIC=Y
 	USING_DYNAMIC=Y
