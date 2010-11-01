@@ -55,6 +55,7 @@ h2. uvudec
 * TODO: figure out what the XXXX: YYYY style entries are
 * TODO: verify calculating crc correctly
 * TODO: let users resolve collisions instead of just inserting them anyway
+* TODO: implement and figure out how compression / decompression is done
 
 h2. IDA/FLAIR
 
