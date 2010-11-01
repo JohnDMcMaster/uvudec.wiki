@@ -47,7 +47,14 @@ h1. General notes
 
 * Each .sig module may only reference one symbol, although the .pat file can have many
 
-h1. Loaders
+h1. Implementation specific notes
+
+h2. uvudec
+
+* Support is incomplete
+* TODO: figure out what the XXXX: YYYY style entries are
+* TODO: verify calculating crc correctly
+* TODO: let users resolve collisions instead of just inserting them anyway
 
 h2. IDA/FLAIR
 
@@ -58,6 +65,8 @@ Reference implementation of why this format exists in the first place.  Implemen
 ** There exists at least one reference
 ** I'm guessing the first one is chosen, but I'll need some evidence to support this
 * There does not seem to be any special treatment of local symbols
+* Collisions are reported into a .exc file.  A .err file showing the tree structure may also be generated
+** Resolved by editing the .exc file
 
 h2. GoDup+ (OllyDbg plugin, closed source)
 
