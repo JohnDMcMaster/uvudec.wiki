@@ -1,4 +1,4 @@
-There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. A local copy can be found under util/rheax_dumpsig.  Now that this format is available, pat2sig equivalent is now under implementation that will be followed by a working signature engine.
+There is a published form of this format now <A href="http://www.woodmann.com/forum/showthread.php?7517-IDA-signature-file-format">available</A>. A local copy can be found under util/rheax_dumpsig.  Now that this format is available, pat2sig is now under implementation that will be followed by a working signature recognition engine.
 
 h1. Header
 
@@ -37,15 +37,27 @@ library_name_sz: how long the library name string is
 alt_ctype_crc: unknown meaning.  Null terminated?
 n_modules: how many functions there are in the coming tree.
 
+Immediately after this is the library name string.  It is not null terminated.
 
 h1. Tree
 
-Immediately after this is the library name string.  It is not null terminated.
-
 Next is the root node of the tree.  Top level nodes are based around the leading pattern bytes.  Next level nodes are based upon crc length and the crc.  Finally, the last level nodes are based upon total function length.
 
+h1. General notes
+
+* Each .sig module may only reference one symbol, although the .pat file can have many
 
 h1. Loaders
+
+h2. IDA/FLAIR
+
+Reference implementation of why this format exists in the first place.  Implementation specific notes
+
+* A reference is included with the following conditions:
+** The module does not have any tailing bytes
+** There exists at least one reference
+** I'm guessing the first one is chosen, but I'll need some evidence to support this
+* There does not seem to be any special treatment of local symbols
 
 h2. GoDup+ (OllyDbg plugin, closed source)
 
