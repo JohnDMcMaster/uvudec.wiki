@@ -22,11 +22,11 @@ uvdbfd
 
 This is at the time of this writing what I'm using for testing/development:
 
-          autoreconf && ./configure \
-        --enable-install-dir=$PWD \
-        --enable-qt-prefix=/opt/qtsdk-2010.04 \
-        --enable-x11r6-lib-dir=/usr/X11R6/lib \
-        --enable-binutils-prefix=/home/mcmaster/document/prefix/GNU/binutils/2.20.1 \
-        --enable-python-include-dir=/usr/include/python2.6 \
-        --enable-default-decompile-file=/home/mcmaster/document/mass_personal/ROM/arch/8051/80C32/candela_pltl1/candela_pltl1_rev_3.bin \
-        --enable-uvdasm-default-cpu-file=8051/8051.op \
+          autoreconf && ./configure 
+        --enable-install-dir=$PWD 
+        --enable-qt-prefix=/opt/qtsdk-2010.04 
+        --enable-x11r6-lib-dir=/usr/X11R6/lib 
+        --enable-binutils-prefix=/home/mcmaster/document/prefix/GNU/binutils/2.20.1 
+        --enable-python-include-dir=/usr/include/python2.6 
+        --enable-default-decompile-file=/home/mcmaster/document/mass_personal/ROM/arch/8051/80C32/candela_pltl1/candela_pltl1_rev_3.bin 
+        --enable-uvdasm-default-cpu-file=8051/8051.op 
