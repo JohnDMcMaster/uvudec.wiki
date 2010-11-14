@@ -9,3 +9,5 @@ This application is primarily targeted at embedded platforms. These typically ha
 FLIRT support is also under way.  Pattern files can be generated from libbfd (binutils) using the uvdbfd plugin and .sig files can be generating using uvpat2sig.  Compression and decompression is not supported, but would likely not be hard to implement.  The disassembly engine doesn't currently integrate well with using them for recognition yet, but this should be something useful by itself since you can export them for use in IDA or OllyDbg.
 
 A Qt user interface is in development, but I need to learn how to make custom Qt widgets for it to be effective.  Since I have a plugin architecture, this should also work as a UI for other disassembly / reverse engineering libraries as well if plugins are written for them.
+
+For the brave, highly experimental Python bindings are now available.  They will likely need quite a bit more polishing to be effective though.  I'll be trying to use them for a library recognition research project as a way to test them out.  This will hopefully iron out at least the biggest blocking issues.
