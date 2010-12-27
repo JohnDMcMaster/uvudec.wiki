@@ -1,4 +1,4 @@
-See http://siliconpr0n.wikispaces.com/Firmware
+See [[http://siliconpr0n.wikispaces.com/Firmware]]
 
 General notes
 * If you have the toolchain, an example binary would be nice. Additionally, if its FOSS and commercially viable, send a link over and I'll see if I can create CPU file(s) and FLIRT sigs for it
