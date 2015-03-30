@@ -46,6 +46,7 @@ Next is the root node of the tree.  Top level nodes are based around the leading
 h1. General notes
 
 * Each .sig module may only reference one symbol, although the .pat file can have many
+* Compression is standard ZLIB. The deflated data starts immediately after the header.
 
 h1. Implementation specific notes
 
